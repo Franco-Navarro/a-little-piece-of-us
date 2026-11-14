@@ -1,13 +1,19 @@
 ---
 const photos = [
-  { src: "/images/photo-01.jpg", alt: "Nuestro primer recuerdo", caption: "El comienzo de algo hermoso" },
-  { src: "/images/photo-02.jpg", alt: "Un día juntos", caption: "Esos días que guardo en el corazón" },
-  { src: "/images/photo-03.jpg", alt: "Un momento especial", caption: "Mi sonrisa favorita" },
-  { src: "/images/photo-04.jpg", alt: "Otro recuerdo juntos", caption: "Con vos todo es diferente" },
-  { src: "/images/photo-05.jpg", alt: "Un momento inolvidable", caption: "Pequeños momentos, grandes recuerdos" },
-  { src: "/images/photo-06.jpg", alt: "Nosotros", caption: "Y los que todavía nos esperan" },
-  { src: "/images/photo-07.jpg", alt: "Nosotros", caption: "Y los que todavía nos esperan" },
-  { src: "/images/photo-08.jpg", alt: "Nosotros", caption: "Y los que todavía nos esperan" },
+  { src: "/images/photo-01-01.jpg", alt: "El dia que empezo todo", caption: "El dia que empezo todo" },
+  { src: "/images/photo-01-02.jpg", alt: "Un 12 de Julio lo hicimos oficial", caption: "Un 12 de Julio lo hicimos oficial" },
+  { src: "/images/photo-01-03.jpg", alt: 'Y a los dias nos "comprometimos"', caption: 'Y a los dias nos "comprometimos"' },
+  { src: "/images/photo-01-04.jpg", alt: "Nuestra primera foto juntos", caption: "Nuestra primera foto juntos" },
+  { src: "/images/photo-01-05.jpg", alt: "Esta esta solo para joderte", caption: "Esta esta solo para joderte" },
+  { src: "/images/photo-02-01.jpg", alt: "El primer viaje de muchos", caption: "El primer viaje de muchos" },
+  { src: "/images/photo-02-02.jpg", alt: "Ahi aprendi mucho de vos", caption: "Ahi aprendi mucho de vos" },
+  { src: "/images/photo-02-03.jpg", alt: "Y me enamoraste cada segundo un poquito mas", caption: "Y me enamoraste cada segundo un poquito mas" },
+  { src: "/images/photo-02-04.jpg", alt: "Hasta que vi que quiero estar siempre con vos", caption: "Hasta que vi que quiero estar siempre con vos" },
+  { src: "/images/photo-02-05.jpg", alt: "Te convertiste en mi persona favorita", caption: "Te convertiste en mi persona favorita" },
+  { src: "/images/photo-03-01.jpg", alt: "La niña con la que quiero pasar mi vida", caption: "La niña con la que quiero pasar mi vida" },
+  { src: "/images/photo-03-02.jpg", alt: "Con la que quiero compartir todos mis momentos", caption: "Con la que quiero compartir todos mis momentos" },
+  { src: "/images/photo-03-03.jpg", alt: "Los felices, los tristes, los graciosos, los buenos y los malos", caption: "Los felices, los tristes, los graciosos, los buenos y los malos" },
+  { src: "/images/photo-04-01.jpg", alt: "Te amo mucho mi vida, sos lo mejor que me paso en esta vida", caption: "Te amo mucho mi vida, sos lo mejor que me paso en esta vida" },
 ];
 ---
 
@@ -18,23 +24,23 @@ const photos = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8edf5" />
     <meta name="description" content="Una pequeña historia hecha con amor." />
-    <title>A little piece of us ♡</title>
-
+    <title>Para mi vida</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
       rel="stylesheet"
     />
   </head>
-
-  <body>
+<!--class="no-scroll"-->
+  <body >
     <audio id="music" loop preload="none">
       <source src="/audio/our-song.mp3" type="audio/mpeg" />
     </audio>
 
     <button class="music-button" id="musicButton" aria-label="Activar música">
-      ♫ <span id="musicLabel">PLAY MUSIC</span>
+      ♫ <span id="musicLabel">PLAY</span>
     </button>
 
     <main>
@@ -42,34 +48,29 @@ const photos = [
       <section class="hero">
         <div class="hero-glow"></div>
 
-        <span class="eyebrow"> A LITTLE GIFT FOR YOU ♡ </span>
+        <span class="eyebrow">UN REGALO PARA VOS</span>
 
         <h1>
-          To my<br />
-          <em>favorite person.</em>
+          El amor<br />
+          <em>de mi vida</em>
         </h1>
 
-        <p class="hero-description">Para vos, Vida. Una pequeña historia de dos personas, muchos recuerdos y un sentimiento enorme.</p>
+        <p class="hero-description">Un pequeño repaso a lo que vivimos estos meses.</p>
+        <p class="hero-description">Te recomiendo subir un poco el volumen antes de empezar.</p>
 
-        <a href="#story" class="start-button">
+        <a href="#story" id="startButton" class="start-button">
           Empezar nuestro viaje
           <span>↓</span>
         </a>
-
-        <div class="hero-bottom">A LITTLE JOURNEY THROUGH OUR MEMORIES</div>
       </section>
 
       <!-- HISTORIA -->
       <section id="story" class="story">
         <div class="section-heading reveal">
-          <span class="eyebrow">CHAPTER ONE</span>
-
           <h2>
-            Everything is<br />
-            <em>better with you.</em>
+            Todo es mejor<br />
+            <em>Cuando estamos juntos.</em>
           </h2>
-
-          <p>Vida, estos son algunos de mis recuerdos favoritos. Y todos tienen algo en común: vos.</p>
         </div>
 
         {
@@ -80,22 +81,26 @@ const photos = [
                   <img src={photo.src} alt={photo.alt} loading={index === 0 ? "eager" : "lazy"} />
                 </div>
                 <p class="photo-caption">{photo.caption}</p>
-                <span class="photo-number">MEMORY Nº {String(index + 1).padStart(2, "0")}</span>
               </article>
 
-              {index === 1 && (
+              {index === 4 && (
                 <div class="quote reveal">
                   <span>✳</span>
-                  <p>"De todos los lugares del mundo, mi favorito siempre va a ser donde estés vos."</p>
-                  <small>A THOUGHT ABOUT YOU</small>
+                  <p>"Nunca me imagine que todo pasaria tan rapido."</p>
                 </div>
               )}
 
-              {index === 3 && (
+              {index === 9 && (
                 <div class="quote reveal">
                   <span>♡</span>
-                  <p>"No son solamente las grandes aventuras. Son también todas esas pequeñas cosas con vos."</p>
-                  <small>MY FAVORITE MOMENTS</small>
+                  <p>"Nos esperan muchos mas viajes juntos. Cortos o largos van a ser hermosos con vos."</p>
+                </div>
+              )}
+
+              {index === 13 && (
+                <div class="quote reveal">
+                  <span>✳</span>
+                  <p>"Espero que podamos seguir llenando esta galeria con mas recuerdos."</p>
                 </div>
               )}
             </>
@@ -105,15 +110,10 @@ const photos = [
 
       <!-- TRANSICIÓN FINAL -->
       <section class="ending">
-        <span class="eyebrow">AND THERE'S MORE...</span>
-
         <h2>
-          Our story<br />
-          <em>isn't finished.</em>
+          Una cosa mas<br />
+          <em>antes de terminar.</em>
         </h2>
-
-        <p>Vida, todavía nos quedan tantos momentos por vivir, tantas risas y tantos recuerdos por crear.</p>
-
         <div class="heart">♡</div>
 
         <button class="letter-button" id="openLetter">
@@ -125,12 +125,9 @@ const photos = [
       <!-- CARTA -->
       <section class="letter-section" id="letter">
         <div class="letter-paper">
-          <span class="eyebrow">A LETTER FOR YOU</span>
-          <h2>Para vos, <em>mi amor.</em></h2>
+          <h2>Amor</h2>
 
           <div class="letter-content">
-            <p>Mi amor:</p>
-
             <p>Quería regalarte algo diferente, algo que pudieras guardar y volver a mirar cuando quisieras recordar lo mucho que significás para mí.</p>
 
             <p>Cada una de estas fotos guarda un pedacito de nuestra historia. Momentos que quizás parecen pequeños, pero que para mí significan muchísimo.</p>
@@ -141,14 +138,12 @@ const photos = [
 
             <p class="signature">
               Te quiero muchísimo.<br />
-              <em>Siempre nosotros. ♡</em>
+              <em>Siempre tuyo mi vida.</em>
             </p>
           </div>
 
           <div class="letter-decoration">♡</div>
         </div>
-
-        <footer>MADE WITH ALL MY LOVE · JUST FOR YOU</footer>
       </section>
     </main>
 
@@ -169,18 +164,37 @@ const photos = [
         if (music.paused) {
           try {
             await music.play();
-            musicLabel.textContent = "MUSIC ON ♡";
+            musicLabel.textContent = "REPRODUCIENDO ♡";
             musicButton.classList.add("playing");
             musicButton.setAttribute("aria-label", "Pausar música");
           } catch {
-            musicLabel.textContent = "TRY AGAIN";
+            musicLabel.textContent = "ERROR";
           }
         } else {
           music.pause();
-          musicLabel.textContent = "PLAY MUSIC";
+          musicLabel.textContent = "PLAY";
           musicButton.classList.remove("playing");
           musicButton.setAttribute("aria-label", "Activar música");
         }
+      });
+
+      // Música: requiere interacción de la visitante
+      const start = document.querySelector("#startButton") as HTMLAudioElement | null;
+
+      start?.addEventListener("click", async () => {
+        document.body.classList.remove("no-scroll");
+
+        if (!music || !musicButton || !musicLabel) return;
+
+        try {
+          await music.play();
+          musicLabel.textContent = "REPRODUCIENDO ♡";
+          musicButton.classList.add("playing");
+          musicButton.setAttribute("aria-label", "Pausar música");
+        } catch {
+          musicLabel.textContent = "ERROR";
+        }
+
       });
 
       // Animaciones de entrada
@@ -253,9 +267,13 @@ const photos = [
 
       // Abrir la carta
       document.querySelector("#openLetter")?.addEventListener("click", () => {
+        const letter = document.getElementById("letter");
+        if (letter) {
+          letter.style.display = "block";
+        }
         document.querySelector("#letter")?.scrollIntoView({
           behavior: reduceMotion ? "instant" : "smooth",
-        });
+        })
       });
     </script>
   </body>
@@ -285,6 +303,7 @@ const photos = [
     color: var(--dark);
     font-family: "DM Sans", sans-serif;
     overflow-x: hidden;
+    scroll-behavior: smooth;
   }
 
   h1,
@@ -304,8 +323,12 @@ const photos = [
     font-weight: 400;
   }
 
+  .no-scroll {
+    overflow: hidden;
+  }
+
   .hero {
-    min-height: 100svh;
+    min-height: 90svh;
     padding: 100px 24px 70px;
     display: flex;
     flex-direction: column;
@@ -527,6 +550,7 @@ const photos = [
   }
 
   .letter-section {
+  display: none;
     min-height: 100svh;
     padding: 100px 20px 45px;
     background: #f8edf5;
@@ -579,10 +603,6 @@ const photos = [
   @media (min-width: 768px) {
     .photo-card {
       margin-bottom: 160px;
-    }
-
-    .photo-frame img {
-      aspect-ratio: 5 / 4;
     }
 
     .story {
