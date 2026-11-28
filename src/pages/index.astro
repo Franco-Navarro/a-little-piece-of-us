@@ -225,13 +225,18 @@ const photos = [
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (!reduceMotion) {
-        gsap.from(".hero .eyebrow, .hero h1, .hero-description, .start-button", {
-          opacity: 0,
-          y: 30,
-          duration: 1.2,
-          stagger: 0.2,
-          ease: "power3.out",
-        });
+        gsap.fromTo(
+          ".hero .eyebrow, .hero h1, .hero-description, .start-button",
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+          },
+        );
 
         // Fotografías
         gsap.utils.toArray<HTMLElement>(".photo-card").forEach((card) => {
