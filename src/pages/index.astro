@@ -33,7 +33,7 @@ const photos = [
       rel="stylesheet"
     />
   </head>
-  <body class="no-scroll">
+  <body>
     <audio id="music" loop preload="none">
       <source src="/audio/our-song.mp3" type="audio/mpeg" />
     </audio>
@@ -57,10 +57,10 @@ const photos = [
         <p class="hero-description">Un pequeño repaso a lo que vivimos estos meses.</p>
         <p class="hero-description">Te recomiendo subir un poco el volumen antes de empezar.</p>
 
-        <a href="#story" id="startButton" class="start-button">
+        <button id="startButton" class="start-button">
           Empezar nuestro viaje
           <span>↓</span>
-        </a>
+        </button>
       </section>
 
       <!-- HISTORIA -->
@@ -105,21 +105,23 @@ const photos = [
             </>
           ))
         }
+
       </section>
 
-      <!-- TRANSICIÓN FINAL -->
-      <section class="ending">
-        <h2>
-          Una cosa mas<br />
-          <em>antes de terminar.</em>
-        </h2>
-        <div class="heart">♡</div>
+              <!-- TRANSICIÓN FINAL -->
+        <section class="ending" id="ending">
+          <h2>
+            Una cosa mas<br />
+            <em>antes de terminar.</em>
+          </h2>
+          <div class="heart">♡</div>
 
-        <button class="letter-button" id="openLetter">
-          Hay algo que quiero decirte
-          <span>→</span>
-        </button>
-      </section>
+          <button class="letter-button" id="openLetter">
+            Hay algo que quiero decirte
+            <span>→</span>
+          </button>
+        </section>
+
 
       <!-- CARTA -->
       <section class="letter-section" id="letter">
@@ -127,17 +129,27 @@ const photos = [
           <h2>Amor</h2>
 
           <div class="letter-content">
-            <p>Quería regalarte algo diferente, algo que pudieras guardar y volver a mirar cuando quisieras recordar lo mucho que significás para mí.</p>
+            <p>Hace tiempo que no te escribo y no quiero que eso se pierda con el tiempo</p>
 
-            <p>Cada una de estas fotos guarda un pedacito de nuestra historia. Momentos que quizás parecen pequeños, pero que para mí significan muchísimo.</p>
+            <p>Llevo un tiempo pensando en que te puedo regalar que no sea comprarte algo y dije claro soy programador y eso resulto en lo que viste</p>
 
-            <p>Gracias por tu compañía, por tus sonrisas, por cada abrazo y por hacer que tantos días sean especiales simplemente por compartirlos con vos.</p>
+            <p>Esto es una pequeña idea, me gustaría armar algo mas asi pero con vos obviamente, al menos hasta que armemos uno físico</p>
 
-            <p>No sé cuántos recuerdos nos esperan, pero sí sé que quiero seguir construyéndolos a tu lado.</p>
+            <p>A esta pagina vas a poder entrar siempre y si no va estar en mi compu para que la veas siempre que quieras</p>
+
+            <p>No sabia cuando te la iba a mostrar, si en un cumple mes o para navidad pero como siempre soy raro para esas cosas asi que seguro es cuando no te lo esperabas</p>
+            
+            <p>Ya te lo dije muchas veces pero sos el amor de mi vida, lo mejor que me paso este año</p>
+            
+            <p>Sos una mujer hermosa física, mental y espiritual mente</p>
+            
+            <p>Divina en la forma que amas y cuidas, no solo a mi </p>
+            
+            <p>Pero sobre todo sos perfecta para mi llegaste en el momento justo para salvarme, me acompañas y cuidas como muy pocas personas hicieron</p>
 
             <p class="signature">
-              Te quiero muchísimo.<br />
-              <em>Siempre tuyo mi vida.</em>
+              Te amo mucho mi vida<br />
+              <em>Siempre tuyo Franco</em>
             </p>
           </div>
 
@@ -178,7 +190,9 @@ const photos = [
       });
 
       // Música: requiere interacción de la visitante
-      const start = document.querySelector("#startButton") as HTMLAudioElement | null;
+      const start = document.querySelector("#startButton") as HTMLButtonElement | null;
+      const story = document.getElementById("story");
+      const ending =  document.getElementById("ending");
 
       start?.addEventListener("click", async () => {
         document.body.classList.remove("no-scroll");
@@ -194,6 +208,17 @@ const photos = [
           musicLabel.textContent = "ERROR";
         }
 
+        if (story) {
+          story.style.display = "block";
+        }
+
+        if (ending) {
+          ending.style.display = "flex";
+        }
+
+        document.querySelector("#story")?.scrollIntoView({
+          behavior: reduceMotion ? "instant" : "smooth",
+        })
       });
 
       // Animaciones de entrada
@@ -428,6 +453,7 @@ const photos = [
     max-width: 760px;
     padding: 100px 24px;
     margin: auto;
+    display: none;
   }
 
   .section-heading {
@@ -523,7 +549,7 @@ const photos = [
   .ending {
     min-height: 90svh;
     background: linear-gradient(160deg, #ead9ef, #f8dfe9, #f7eaf0);
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
